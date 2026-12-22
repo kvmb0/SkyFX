@@ -1,6 +1,7 @@
-# Sky FX
-
-**Sky FX** — высокопроизводительный визуализатор Black MIDI на чистом **C** и **OpenGL 3.3 Core** с процедурными GLSL-шейдерами, поддержкой гибридного Pre-Render (Keppy's MIDI Converter / BASSMIDI) и экспортом видео через FFmpeg.
+<div align="center">
+   <img src="skyfx.ico"/>
+</div>
+<strong>Sky FX</strong> — высокопроизводительный визуализатор Black MIDI на чистом **C** и **OpenGL 3.3 Core** с процедурными GLSL-шейдерами, поддержкой гибридного Pre-Render (Keppy's MIDI Converter / BASSMIDI) и экспортом видео через FFmpeg.
 
 ## Основные возможности
 
