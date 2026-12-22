@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky FX — Next-Gen Black MIDI Visualizer</title>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= MODE 1: LANDING PAGE ================= -->
+  <div id="landing-view">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <canvas id="bg-particles"></canvas>
+
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="brand-name">SKY <b>FX</b></span>
+        <span class="version-pill">v0.1 • C / OpenGL 3.3</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#tech">Архитектура</a>
+        <a href="?webplayer=true">WASM / Web Runtime</a>
+        <a href="https://github.com/kvmb0/SkyFX" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-badge">⚡ Zero-Lag Black MIDI Engine • O(log N) Culling</div>
+      <h1 class="hero-title">
+        Визуализация миллионов нот <br>
+        <span class="gradient-text">без единого фриза</span>
+      </h1>
+      <p class="hero-subtitle">
+        Написанный на чистом <b>C</b> и <b>GLSL 3.30</b> визуализатор с процедурными шейдерами <b>EmbersX</b>,
+        3D-перспективой, тенями <b>Piano From Above</b> и гибридным Pre-Render через <b>Keppy's MIDI Converter</b>.
+      </p>
+
+      <div class="cta-group">
+        <a href="?webplayer=true" class="btn btn-web">
+          <span class="btn-icon">🚀</span>
+          <div class="btn-text">
+            <span class="btn-main">Запустить SkyFX.exe в браузере</span>
+            <span class="btn-sub">WebAssembly Win32/OpenGL Sandbox • v0.1</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/kvmb0/SkyFX/releases/download/v0.1/SkyFX.exe" class="btn btn-exe">
+          <span class="btn-icon">🪟</span>
+          <div class="btn-text">
+            <span class="btn-main">Скачать SkyFX.exe (v0.1)</span>
+            <span class="btn-sub">Windows x64 • 526 КБ • OpenGL / DirectX</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Технологии под капотом</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="f-icon">🚀</div>
+          <h3>Instanced Batching & Culling</h3>
+          <p>Бинарный поиск видимого окна <code>O(log N)</code> и слияние субпиксельного спама позволяют отрисовывать тяжелейшие Black MIDI на видеокартах уровня OpenGL 3.3 / DX 10.1.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🔥</div>
+          <h3>GLSL Шейдеры & EmbersX</h3>
+          <p>Портированный на GLSL режим <b>EmbersX</b> с горячим белым ядром, аддитивными частицами-искрами, SDF-скруглением нот и пастельно-голубой синусоидой.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🎹</div>
+          <h3>KDMAPI, WinMM & KMC</h3>
+          <p>Прямой вывод в <b>OmniMIDI</b>, поддержка системных портов WinMM и сверхбыстрый оффлайн Pre-Render на базе движка <b>Keppy's MIDI Converter</b>.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">📐</div>
+          <h3>Глубокая 3D-перспектива</h3>
+          <p>Проективное сжатие нотной дорожки к горизонту с плавным затуханием глубины и вылетом сыгранных нот под клавиатуру.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🎬</div>
+          <h3>Render to Video (FFmpeg)</h3>
+          <p>Пошаговый покадровый экспорт в <code>MP4 (H.264 + AAC 320 kbps)</code> без привязки к реальному времени и без потери единого кадра.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🪶</div>
+          <h3>Ультралёгкий бинарник</h3>
+          <p>Никакого Electron и гигабайтов зависимостей: нативное приложение на C весит ровно <b>526 КБ</b> и запускается мгновенно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="section">
+      <h2 class="section-title">Архитектура рендера и аудио</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Компонент</th>
+              <th>Реализация в Sky FX</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Графические бэкенды</td>
+              <td><span class="chk">OpenGL 3.3 Core (GLSL) / DirectX / CPU Fast / PhysX</span></td>
+            </tr>
+            <tr>
+              <td>Шейдерные эффекты</td>
+              <td><span class="chk">EmbersX Glow & Sparks, 3D Perspective, Piano From Above, Sine Bar</span></td>
+            </tr>
+            <tr>
+              <td>Аудиодвижки</td>
+              <td><span class="chk">KDMAPI (XSynth/OmniMIDI), WinMM, Pre-Render (Keppy's MIDI Converter)</span></td>
+            </tr>
+            <tr>
+              <td>Экспорт видео</td>
+              <td><span class="chk">Прямой конвейер FFmpeg (Raw RGBA + WAV -> MP4)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Sky FX Project by <a href="https://github.com/kvmb0" target="_blank" rel="noopener">kvmb0</a></div>
+      <div class="footer-note">Open-Source Black MIDI Visualizer • Built with C & OpenGL</div>
+    </footer>
+  </div>
+
+  <!-- ================= MODE 2: WASM PE LOADER (?webplayer=true) ================= -->
+  <div id="player-view" style="display:none; flex-direction:column; height:100vh; overflow:hidden;">
+    <div id="hud">
+      <a href="?" class="btn" title="Вернуться на главную">← Назад</a>
+      <button class="btn primary" id="btn-open">📂 Open MIDI</button>
+      <button class="btn" id="btn-demo">⚡ Black MIDI Demo</button>
+      <button class="btn" id="btn-play">▶ Play</button>
+      <button class="btn" id="btn-stop">⏹ Stop</button>
+      <div id="timeline-wrap">
+        <div id="timeline"><div id="timeline-fill"></div></div>
+        <span id="time-label">00:00 / 00:00</span>
+      </div>
+      <div id="stats">WASM Runtime | FPS: 60</div>
+      <button class="btn active" id="btn-settings">⚙ Settings</button>
+      <input type="file" id="file-input" accept=".mid,.midi" hidden>
+    </div>
+
+    <div id="canvas-container">
+      <!-- PE64 -> WebAssembly Win32/OpenGL Bootloader Overlay -->
+      <div id="wasm-loader" style="position:absolute; inset:0; background:#0b0e14; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+        <div style="width:100%; max-width:560px; background:#121620; border:1px solid #262c3a; border-radius:12px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.7);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-weight:700; color:#89CFF0; font-size:14px;">⚙️ WebAssembly Win32 / OpenGL 3.3 Sandbox</span>
+            <span id="wasm-pct" style="font-size:12px; color:#38bdf8; font-weight:700;">0%</span>
+          </div>
+          <div style="width:100%; height:8px; background:#1e2430; border-radius:4px; overflow:hidden; margin-bottom:14px;">
+            <div id="wasm-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #0284c7, #89CFF0); transition:width 0.15s;"></div>
+          </div>
+          <pre id="wasm-log" style="background:#080a0f; border:1px solid #1e2430; border-radius:8px; padding:12px; font-family:Consolas,monospace; font-size:11.5px; color:#94a3b8; height:195px; overflow-y:auto; white-space:pre-wrap; line-height:1.45;"></pre>
+        </div>
+      </div>
+
+      <canvas id="glcanvas"></canvas>
+
+      <div id="settings-win">
+        <div id="settings-header">
+          <span>Sky FX (WASM PE Runtime) — Settings</span>
+          <button class="btn" id="btn-close-settings">✕</button>
+        </div>
+        <div id="settings-body">
+
+          <div class="card">
+            <div class="card-title">1. Audio Engine (WASM Sandbox)</div>
+            <div class="radio-group">
+              <label><input type="radio" name="audio" value="synth" checked> WebAudio PolySynth (Emulated WinMM)</label>
+              <label><input type="radio" name="audio" value="webmidi"> WebMIDI Bridge (OmniMIDI / LoopMIDI)</label>
+              <label><input type="radio" name="audio" value="mute"> Mute (KDMAPI / KMC DLLs Offline in Browser)</label>
+            </div>
+            <div id="webmidi-row" class="row-hidden">
+              <span>MIDI Out Port:</span>
+              <select id="midi-ports"><option>No WebMIDI Ports</option></select>
+            </div>
+            <span style="font-size:10.5px; color:#64748b;">Примечание: нативные DLL (OmniMIDI.dll, bassmidi.dll, ffmpeg.exe) недоступны внутри браузерной песочницы WASM.</span>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Renderer & Performance</div>
+            <label class="row">
+              <span>Render Mode</span>
+              <select id="render-mode">
+                <option value="webgl2">OpenGL 3.3 -> WebGL2 (GLSL)</option>
+                <option value="fast">CPU Fast Batch</option>
+                <option value="physx">PhysX Particles Gravity</option>
+              </select>
+            </label>
+            <label class="row">
+              <span>Note Speed (<span id="val-speed">650</span>)</span>
+              <input type="range" id="opt-speed" min="150" max="2000" value="650">
+            </label>
+            <label class="row">
+              <span>Max Batch (<span id="val-batch">250k</span>)</span>
+              <input type="range" id="opt-batch" min="20000" max="600000" step="10000" value="250000">
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3. Sky FX & GLSL Shaders</div>
+            <label class="row"><span>🔥 EmbersX Mode (GLSL Port)</span><input type="checkbox" id="opt-embers"></label>
+            <label class="row"><span>3D Perspective Tilt</span><input type="checkbox" id="opt-3d"></label>
+            <label class="row"><span>Piano From Above Classic</span><input type="checkbox" id="opt-pfa"></label>
+            <label class="row"><span>Glow / Neon Notes</span><input type="checkbox" id="opt-glow" checked></label>
+            <label class="row"><span>Particles Mode (Sparks)</span><input type="checkbox" id="opt-particles" checked></label>
+            <label class="row"><span>Rounded Notes (SDF)</span><input type="checkbox" id="opt-rounded" checked></label>
+            <label class="row">
+              <span>Piano Bar Style</span>
+              <select id="opt-bar">
+                <option value="pastel">Pastel Blue Bar (#89CFF0)</option>
+                <option value="sine">Low-Height Sine Wave</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-title">4. Web Export</div>
+            <button class="btn primary" id="btn-record">🎬 Record WebM Video</button>
+            <span id="rec-status">Captures live WASM canvas stream (60 FPS)</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular WebAssembly & Visualizer Scripts -->
+  <script src="wasm_loader.js"></script>
+  <script src="shaders.js"></script>
+  <script src="midi_audio.js"></script>
+  <script src="visualizer.js"></script>
+</body>
+</html>

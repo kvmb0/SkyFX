@@ -1,0 +1,183 @@
+:root {
+  --bg-dark: #0c0e13;
+  --panel-bg: #12151e;
+  --card-bg: #181c28;
+  --border: #262c3a;
+  --accent: #38bdf8;
+  --pastel-blue: #89CFF0;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+}
+
+#hud {
+  height: 40px;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+  z-index: 10;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+#hud .btn {
+  background: #1e2433;
+  color: var(--text);
+  border: 1px solid #2e364a;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+#hud .btn:hover, #settings-win .btn:hover { background: #283044; border-color: #475569; }
+#hud .btn.primary, #settings-win .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+#hud .btn.primary:hover, #settings-win .btn.primary:hover { background: #0369a1; }
+#hud .btn.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+#timeline-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px;
+}
+
+#timeline {
+  flex: 1;
+  height: 10px;
+  background: #1c2230;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#timeline-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, var(--pastel-blue));
+}
+
+#time-label { font-size: 11px; color: var(--text-dim); min-width: 82px; text-align: right; }
+#stats { font-size: 11px; color: var(--pastel-blue); margin-right: 4px; white-space: nowrap; }
+
+#canvas-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 40px);
+}
+
+#glcanvas { width: 100%; height: 100%; display: block; }
+
+#settings-win {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 345px;
+  max-height: calc(100% - 28px);
+  background: rgba(18, 21, 30, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  user-select: none;
+}
+
+#settings-win.hidden { display: none; }
+
+#settings-header {
+  padding: 10px 14px;
+  background: #171b26;
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--pastel-blue);
+  cursor: move;
+}
+
+#btn-close-settings {
+  background: #1e2433;
+  color: var(--text);
+  border: 1px solid #2e364a;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#settings-body {
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.row-hidden { display: none; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+
+.radio-group { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.radio-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+#settings-win select, #settings-win input[type="range"] {
+  background: #0f121a;
+  color: var(--text);
+  border: 1px solid #2e364a;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11.5px;
+}
+
+#settings-win input[type="checkbox"], #settings-win input[type="radio"] { accent-color: var(--accent); cursor: pointer; }
+
+#btn-record {
+  width: 100%;
+  padding: 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#rec-status { font-size: 11px; color: var(--text-dim); text-align: center; }
