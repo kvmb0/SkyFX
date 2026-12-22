@@ -1,98 +1,224 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky FX</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="../skyfx.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky FX — Next-Gen Black MIDI Visualizer</title>
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <canvas id="bg-particles"></canvas>
 
-<div id="hud">
-  <button class="btn primary" id="btn-open">📂 Open MIDI</button>
-  <button class="btn" id="btn-demo">⚡ Black MIDI Demo</button>
-  <button class="btn" id="btn-play">▶ Play</button>
-  <button class="btn" id="btn-stop">⏹ Stop</button>
-  <div id="timeline-wrap">
-    <div id="timeline"><div id="timeline-fill"></div></div>
-    <span id="time-label">00:00 / 00:00</span>
-  </div>
-  <div id="stats">FPS: 60 | Batch: 0 / 0</div>
-  <button class="btn active" id="btn-settings">⚙ Settings</button>
-  <input type="file" id="file-input" accept=".mid,.midi" hidden>
-</div>
-
-<div id="canvas-container">
-  <canvas id="glcanvas"></canvas>
-
-  <div id="settings-win">
-    <div id="settings-header">
-      <span>Sky FX — Settings & Shaders</span>
-      <button class="btn" id="btn-close-settings">✕</button>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="brand-name">SKY <b>FX</b></span>
+      <span class="version-pill">v1.0 • C / OpenGL 3.3</span>
     </div>
-    <div id="settings-body">
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#comparison">Версии</a>
+      <a href="https://github.com/kvmb0/SkyFX" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
 
-      <div class="card">
-        <div class="card-title">1. Audio Engine (Web / Demo)</div>
-        <div class="radio-group">
-          <label><input type="radio" name="audio" value="synth" checked> WebAudio PolySynth (Builtin)</label>
-          <label><input type="radio" name="audio" value="webmidi"> WebMIDI Output (OmniMIDI / LoopMIDI)</label>
-          <label><input type="radio" name="audio" value="mute"> Mute (Visual Benchmark Only)</label>
+  <main class="hero">
+    <div class="hero-badge">⚡ Zero-Lag Black MIDI Engine • O(log N) Culling</div>
+    <h1 class="hero-title">
+      Визуализация миллионов нот <br>
+      <span class="gradient-text">без единого фриза</span>
+    </h1>
+    <p class="hero-subtitle">
+      Написанный на чистом <b>C</b> и <b>GLSL 3.30</b> визуализатор с процедурными шейдерами <b>EmbersX</b>,
+      3D-перспективой, тенями <b>Piano From Above</b> и гибридным Pre-Render через <b>Keppy's MIDI Converter</b>.
+    </p>
+
+    <div class="cta-group">
+      <a href="web/index.html" class="btn btn-web">
+        <span class="btn-icon">🌐</span>
+        <div class="btn-text">
+          <span class="btn-main">Запустить Web-демо</span>
+          <span class="btn-sub">WebGL2 + OmniMIDI в браузере</span>
         </div>
-        <div id="webmidi-row" class="row-hidden">
-          <span>MIDI Out Port:</span>
-          <select id="midi-ports"><option>No WebMIDI Ports</option></select>
+      </a>
+
+      <a href="https://github.com/kvmb0/SkyFX/releases/latest" target="_blank" rel="noopener" class="btn btn-exe">
+        <span class="btn-icon">🪟</span>
+        <div class="btn-text">
+          <span class="btn-main">Скачать SkyFX.exe</span>
+          <span class="btn-sub">Windows x64 • ~526 КБ • OpenGL / DirectX</span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">2. Renderer & Performance</div>
-        <label class="row">
-          <span>Render Mode</span>
-          <select id="render-mode">
-            <option value="webgl2">WebGL2 (GLSL 3.00 ES)</option>
-            <option value="fast">Fast Batch (No Glow/SDF)</option>
-            <option value="physx">PhysX Particles Gravity</option>
-          </select>
-        </label>
-        <label class="row">
-          <span>Note Speed (<span id="val-speed">650</span>)</span>
-          <input type="range" id="opt-speed" min="150" max="2000" value="650">
-        </label>
-        <label class="row">
-          <span>Max Batch (<span id="val-batch">250k</span>)</span>
-          <input type="range" id="opt-batch" min="20000" max="600000" step="10000" value="250000">
-        </label>
-      </div>
-
-      <div class="card">
-        <div class="card-title">3. Sky FX & GLSL Shaders</div>
-        <label class="row"><span>🔥 EmbersX Mode (GLSL Port)</span><input type="checkbox" id="opt-embers"></label>
-        <label class="row"><span>3D Perspective Tilt</span><input type="checkbox" id="opt-3d"></label>
-        <label class="row"><span>Piano From Above Classic</span><input type="checkbox" id="opt-pfa"></label>
-        <label class="row"><span>Glow / Neon Notes</span><input type="checkbox" id="opt-glow" checked></label>
-        <label class="row"><span>Particles Mode (Sparks)</span><input type="checkbox" id="opt-particles" checked></label>
-        <label class="row"><span>Rounded Notes (SDF)</span><input type="checkbox" id="opt-rounded" checked></label>
-        <label class="row">
-          <span>Piano Bar Style</span>
-          <select id="opt-bar">
-            <option value="pastel">Pastel Blue Bar (#89CFF0)</option>
-            <option value="sine">Low-Height Sine Wave</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="card">
-        <div class="card-title">4. Web Export</div>
-        <button class="btn primary" id="btn-record">🎬 Record WebM Video</button>
-        <span id="rec-status">Captures live canvas stream (60 FPS)</span>
-      </div>
-
+      </a>
     </div>
-  </div>
-</div>
 
-<script src="app.js"></script>
+    <!-- Interactive Stylized Visualizer Mockup Preview -->
+    <div class="preview-frame">
+      <div class="preview-topbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>Sky FX — Intel Lag Tester Final.mid (741,781 notes) • 60 FPS</span>
+        <span class="badge-live">GLSL SHADERS ACTIVE</span>
+      </div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="preview-notes" id="preview-notes"></div>
+        <div class="preview-bar"></div>
+        <div class="preview-piano" id="preview-piano"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="features" class="section">
+    <h2 class="section-title">Технологии под капотом</h2>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="f-icon">🚀</div>
+        <h3>Instanced Batching & Culling</h3>
+        <p>Бинарный поиск видимого окна <code>O(log N)</code> и слияние субпиксельного спама позволяют отрисовывать тяжелейшие Black MIDI на видеокартах уровня OpenGL 3.3 / DX 10.1.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🔥</div>
+        <h3>GLSL Шейдеры & EmbersX</h3>
+        <p>Портированный на GLSL режим <b>EmbersX</b> с горячим белым ядром, аддитивными частицами-искрами, SDF-скруглением нот и пастельно-голубой синусоидой.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🎹</div>
+        <h3>KDMAPI, WinMM & KMC</h3>
+        <p>Прямой вывод в <b>OmniMIDI</b>, поддержка системных портов WinMM и сверхбыстрый оффлайн Pre-Render на базе движка <b>Keppy's MIDI Converter</b>.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">📐</div>
+        <h3>Глубокая 3D-перспектива</h3>
+        <p>Проективное сжатие нотной дорожки к горизонту с плавным затуханием глубины и вылетом сыгранных нот под клавиатуру.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🎬</div>
+        <h3>Render to Video (FFmpeg)</h3>
+        <p>Пошаговый покадровый экспорт в <code>MP4 (H.264 + AAC 320 kbps)</code> без привязки к реальному времени и без потери единого кадра.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🪶</div>
+        <h3>Ультралёгкий бинарник</h3>
+        <p>Никакого Electron и гигабайтов зависимостей: нативное приложение на C весит около <b>526 КБ</b> и запускается мгновенно.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="section">
+    <h2 class="section-title">Desktop vs Web-версия</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Функция</th>
+            <th>SkyFX.exe (Windows)</th>
+            <th>Sky FX Web (Браузер)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Движок графики</td>
+            <td>OpenGL 3.3 Core / DirectX / CPU / PhysX</td>
+            <td>WebGL2 (GLSL 3.00 ES)</td>
+          </tr>
+          <tr>
+            <td>Шейдеры EmbersX, 3D, PFA, Синусоида</td>
+            <td><span class="chk">✔ Полная поддержка</span></td>
+            <td><span class="chk">✔ Полная поддержка</span></td>
+          </tr>
+          <tr>
+            <td>Вывод в OmniMIDI</td>
+            <td><span class="chk">✔ KDMAPI + WinMM</span></td>
+            <td><span class="chk">✔ Через WebMIDI API</span></td>
+          </tr>
+          <tr>
+            <td>Pre-Render (Keppy's MIDI Converter)</td>
+            <td><span class="chk">✔ BASSMIDI + SF2</span></td>
+            <td><span class="dim">— Встроенный WebAudio Synth</span></td>
+          </tr>
+          <tr>
+            <td>Экспорт видео</td>
+            <td><span class="chk">✔ FFmpeg MP4 (без лагов)</span></td>
+            <td><span class="chk">✔ Запись Canvas в WebM</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>Sky FX Project by <a href="https://github.com/kvmb0" target="_blank" rel="noopener">kvmb0</a></div>
+    <div class="footer-note">Open-Source Black MIDI Visualizer • Built with C & OpenGL</div>
+  </footer>
+
+  <script>
+    // Animated mini piano & falling notes inside hero preview
+    const pianoEl = document.getElementById('preview-piano');
+    const notesEl = document.getElementById('preview-notes');
+    const whiteCount = 42;
+    const keys = [];
+
+    for (let i = 0; i < whiteCount; i++) {
+      const wk = document.createElement('div');
+      wk.className = 'p-white';
+      pianoEl.appendChild(wk);
+      keys.push(wk);
+      const oct = i % 7;
+      if (oct !== 2 && oct !== 6 && i < whiteCount - 1) {
+        const bk = document.createElement('div');
+        bk.className = 'p-black';
+        bk.style.left = `calc(${((i + 1) / whiteCount) * 100}% - 0.7%)`;
+        pianoEl.appendChild(bk);
+      }
+    }
+
+    const palette = ['#38bdf8', '#89CFF0', '#a855f7', '#ec4899', '#34d399', '#fbbf24'];
+    setInterval(() => {
+      const idx = Math.floor(Math.random() * whiteCount);
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      const note = document.createElement('div');
+      note.className = 'falling-note';
+      note.style.left = `${(idx / whiteCount) * 100}%`;
+      note.style.width = `${(100 / whiteCount) * 0.85}%`;
+      note.style.height = `${18 + Math.random() * 48}px`;
+      note.style.background = `linear-gradient(180deg, ${col}, #ffffff)`;
+      note.style.boxShadow = `0 0 12px ${col}`;
+      notesEl.appendChild(note);
+
+      setTimeout(() => {
+        keys[idx].style.background = col;
+        keys[idx].style.transform = 'translateY(3px)';
+        setTimeout(() => {
+          keys[idx].style.background = '';
+          keys[idx].style.transform = '';
+        }, 160);
+      }, 1350);
+
+      setTimeout(() => note.remove(), 1600);
+    }, 65);
+
+    // Subtle cosmic stars background
+    const bg = document.getElementById('bg-particles');
+    const ctx = bg.getContext('2d');
+    const stars = Array.from({ length: 70 }, () => ({
+      x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, s: 0.0003 + Math.random() * 0.0007
+    }));
+    function animStars() {
+      bg.width = window.innerWidth; bg.height = window.innerHeight;
+      ctx.clearRect(0, 0, bg.width, bg.height);
+      ctx.fillStyle = 'rgba(137, 207, 240, 0.45)';
+      for (const st of stars) {
+        st.y -= st.s;
+        if (st.y < 0) st.y = 1;
+        ctx.beginPath();
+        ctx.arc(st.x * bg.width, st.y * bg.height, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animStars);
+    }
+    animStars();
+  </script>
 </body>
 </html>
