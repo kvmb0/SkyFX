@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky FX</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../skyfx.ico">
+</head>
+<body>
+
+<div id="hud">
+  <button class="btn primary" id="btn-open">📂 Open MIDI</button>
+  <button class="btn" id="btn-demo">⚡ Black MIDI Demo</button>
+  <button class="btn" id="btn-play">▶ Play</button>
+  <button class="btn" id="btn-stop">⏹ Stop</button>
+  <div id="timeline-wrap">
+    <div id="timeline"><div id="timeline-fill"></div></div>
+    <span id="time-label">00:00 / 00:00</span>
+  </div>
+  <div id="stats">FPS: 60 | Batch: 0 / 0</div>
+  <button class="btn active" id="btn-settings">⚙ Settings</button>
+  <input type="file" id="file-input" accept=".mid,.midi" hidden>
+</div>
+
+<div id="canvas-container">
+  <canvas id="glcanvas"></canvas>
+
+  <div id="settings-win">
+    <div id="settings-header">
+      <span>Sky FX — Settings & Shaders</span>
+      <button class="btn" id="btn-close-settings">✕</button>
+    </div>
+    <div id="settings-body">
+
+      <div class="card">
+        <div class="card-title">1. Audio Engine (Web / Demo)</div>
+        <div class="radio-group">
+          <label><input type="radio" name="audio" value="synth" checked> WebAudio PolySynth (Builtin)</label>
+          <label><input type="radio" name="audio" value="webmidi"> WebMIDI Output (OmniMIDI / LoopMIDI)</label>
+          <label><input type="radio" name="audio" value="mute"> Mute (Visual Benchmark Only)</label>
+        </div>
+        <div id="webmidi-row" class="row-hidden">
+          <span>MIDI Out Port:</span>
+          <select id="midi-ports"><option>No WebMIDI Ports</option></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Renderer & Performance</div>
+        <label class="row">
+          <span>Render Mode</span>
+          <select id="render-mode">
+            <option value="webgl2">WebGL2 (GLSL 3.00 ES)</option>
+            <option value="fast">Fast Batch (No Glow/SDF)</option>
+            <option value="physx">PhysX Particles Gravity</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Note Speed (<span id="val-speed">650</span>)</span>
+          <input type="range" id="opt-speed" min="150" max="2000" value="650">
+        </label>
+        <label class="row">
+          <span>Max Batch (<span id="val-batch">250k</span>)</span>
+          <input type="range" id="opt-batch" min="20000" max="600000" step="10000" value="250000">
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Sky FX & GLSL Shaders</div>
+        <label class="row"><span>🔥 EmbersX Mode (GLSL Port)</span><input type="checkbox" id="opt-embers"></label>
+        <label class="row"><span>3D Perspective Tilt</span><input type="checkbox" id="opt-3d"></label>
+        <label class="row"><span>Piano From Above Classic</span><input type="checkbox" id="opt-pfa"></label>
+        <label class="row"><span>Glow / Neon Notes</span><input type="checkbox" id="opt-glow" checked></label>
+        <label class="row"><span>Particles Mode (Sparks)</span><input type="checkbox" id="opt-particles" checked></label>
+        <label class="row"><span>Rounded Notes (SDF)</span><input type="checkbox" id="opt-rounded" checked></label>
+        <label class="row">
+          <span>Piano Bar Style</span>
+          <select id="opt-bar">
+            <option value="pastel">Pastel Blue Bar (#89CFF0)</option>
+            <option value="sine">Low-Height Sine Wave</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Web Export</div>
+        <button class="btn primary" id="btn-record">🎬 Record WebM Video</button>
+        <span id="rec-status">Captures live canvas stream (60 FPS)</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
